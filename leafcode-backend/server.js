@@ -1,6 +1,6 @@
 const express = require("express");
 const cors = require("cors");
-const pool = require("./db"); // PostgreSQL connection
+const pool = require("./db");
 
 const app = express();
 
@@ -8,31 +8,32 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ Serve static files (IMAGES)
+// ✅ Static folder for images
 app.use(express.static("public"));
 
-// ✅ Test route (optional but useful)
+// ✅ Root test
 app.get("/", (req, res) => {
   res.send("🚀 LeafCode Backend Running");
 });
 
-// ✅ Get all courses with tutor info
+// ✅ Courses API
 app.get("/api/courses", async (req, res) => {
   try {
     const result = await pool.query(`
-      SELECT 
-        courses.id,
-        courses.title,
-        courses.description,
-        courses.price,
-        courses.level,
-        courses.thumbnail,
-        tutors.name,
-        tutors.avatar
-      FROM courses
-      JOIN tutors 
-      ON courses.tutor_id = tutors.id
-      ORDER BY courses.id
+      SELECT
+  c.id,
+  c.title,
+  c.description,
+  c.price,
+  c.level,
+  c.thumbnail,
+  c.category,
+  t.name,
+  t.avatar,
+  t.bio
+FROM courses c
+JOIN tutors t ON c.tutor_id = t.id;
+
     `);
 
     res.json(result.rows);
@@ -42,7 +43,7 @@ app.get("/api/courses", async (req, res) => {
   }
 });
 
-// ✅ Get all tutors
+// ✅ Tutors API
 app.get("/api/tutors", async (req, res) => {
   try {
     const result = await pool.query(`
@@ -59,6 +60,6 @@ app.get("/api/tutors", async (req, res) => {
 // ✅ Start server
 const PORT = 5000;
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`🚀 Server running on port ${PORT}`);
 });
