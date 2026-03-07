@@ -1,6 +1,6 @@
 <template>
   <div
-    class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 w-full h-[75px] flex items-center justify-between px-4 sm:px-6 lg:px-8 shadow-lg border-b border-green-400/20 backdrop-blur-md relative z-50"
+    class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 w-full h-[75px] flex items-center justify-between px-4 sm:px-6 lg:px-8 shadow-lg backdrop-blur-md relative z-50"
   >
     <!-- LEFT -->
     <div class="flex items-center gap-6 sm:gap-10">
@@ -88,6 +88,13 @@
           </span>
         </div>
       </router-link>
+      <!-- Theme Toggle -->
+      <!-- <button @click="toggleTheme" class="theme-toggle-btn">
+        <i
+          :class="isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"
+          class="fa-lg"
+        ></i>
+      </button> -->
       <!-- Profile -->
       <div class="relative">
         <button @click.stop="toggleProfileMenu" class="profile-btn">
@@ -205,6 +212,7 @@ export default {
       search: "",
       showProfileMenu: false,
       categories: ["Java", "Python", "SQL", "AI", "Web Dev"],
+      isDark: false,
     };
   },
 
@@ -216,6 +224,12 @@ export default {
   },
 
   mounted() {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+      document.documentElement.classList.add("dark");
+      this.isDark = true;
+    }
     document.addEventListener("click", this.handleOutsideClick);
     window.addEventListener("cart-updated", this.syncCart);
   },
@@ -299,6 +313,17 @@ export default {
 
       this.searchOpen = false;
       this.showDropdown = false;
+    },
+    toggleTheme() {
+      this.isDark = !this.isDark;
+
+      if (this.isDark) {
+        document.documentElement.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+        localStorage.setItem("theme", "light");
+      }
     },
   },
 };
