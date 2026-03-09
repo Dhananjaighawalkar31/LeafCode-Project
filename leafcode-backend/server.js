@@ -119,8 +119,9 @@ app.get("/api/tutors", async (req, res) => {
 
     res.json(result.rows);
   } catch (err) {
-    console.error("Tutors API Error:", err);
-    res.status(500).json({ error: "Server error" });
+    console.error("Courses API Error:", err.message);
+    console.error(err);
+    res.status(500).json({ error: err.message });
   }
 });
 
