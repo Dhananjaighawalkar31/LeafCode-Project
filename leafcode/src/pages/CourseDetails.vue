@@ -90,7 +90,7 @@ export default {
       backendURL:
         window.location.hostname === "localhost"
           ? "http://localhost:5000"
-          : `http://${window.location.hostname}:5000`,
+          : "https://leafcode-project-production.up.railway.app",
 
       course: null,
     };
