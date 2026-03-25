@@ -9,7 +9,7 @@ LeafCode is a frontend-focused web application inspired by modern developer plat
 
 ## 🔗 Live Demo
 
-🚀 https://leafcodeproject.netlify.app/leafcode
+🚀 https://leafcodeproject.netlify.app/
  
 
 ---
