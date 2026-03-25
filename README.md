@@ -1,11 +1,11 @@
-<img width="1888" height="867" alt="image" src="https://github.com/user-attachments/assets/dc1602c3-cd4c-4653-b103-8dab7d964e5b" /># LeafCode-Project
+
 # 🌿 LeafCode — Modern Coding Practice Platform
 
 > A beautifully designed, animation-rich coding platform built to deliver a seamless problem-solving experience.
 
 LeafCode is a frontend-focused web application inspired by modern developer platforms, combining clean UI, smooth transitions, and structured learning workflows. It is designed to provide an engaging environment for practicing coding problems and tracking progress.
 <img width="1885" height="855" alt="Screenshot 2026-03-25 105356" src="https://github.com/user-attachments/assets/1112945d-c3c4-4768-99c9-1681cdc597cc" />
-
+<img width="1888" height="867" alt="image" src="https://github.com/user-attachments/assets/dc1602c3-cd4c-4653-b103-8dab7d964e5b" /># LeafCode-Project
 ---
 
 ## 🔗 Live Demo
